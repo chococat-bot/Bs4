@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apple iPhone 17、iPhone 18 與 MacBook Pro 全系列價格及功能比較。">
+  <title>Apple / product atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1b1d1c;
+      --muted: #69706c;
+      --paper: #f5f5f0;
+      --line: #d9ddd6;
+      --lime: #c8ef68;
+      --coral: #ff705c;
+      --blue: #8ad9e7;
+      --cream: #fffdf7;
+      --shadow: 0 16px 50px rgba(27, 29, 28, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", "Noto Sans TC", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    header { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 700 19px/1 "Noto Serif TC", serif; letter-spacing: .02em; }
+    .brand span { color: var(--coral); }
+    nav { display: flex; gap: 26px; color: var(--muted); font-size: 14px; }
+    nav a:hover { color: var(--ink); }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 60px; padding: 76px 0 92px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--coral); }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 690px; margin: 22px 0 25px; font: 900 clamp(48px, 7vw, 92px)/.98 "Noto Serif TC", serif; letter-spacing: -.055em; }
+    h1 em { color: var(--coral); font-style: normal; }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+    .hero-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--ink); border-radius: 99px; padding: 12px 18px; font-size: 14px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: var(--ink); color: white; }
+    .button.primary { background: var(--ink); color: white; }
+    .hero-art { position: relative; min-height: 410px; background: var(--lime); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-art::before { content: ""; position: absolute; width: 340px; height: 340px; right: -60px; top: -90px; border-radius: 50%; background: var(--cream); }
+    .hero-art::after { content: "17"; position: absolute; right: 27px; bottom: -25px; color: rgba(27,29,28,.09); font: 900 210px/1 "DM Sans", sans-serif; }
+    .phone { position: absolute; left: 50%; top: 50%; width: 190px; height: 360px; border: 9px solid #171918; border-radius: 31px; transform: translate(-46%, -44%) rotate(10deg); background: linear-gradient(145deg, #f5f4eb, #a8c1ba); box-shadow: 25px 32px 0 rgba(27,29,28,.12), inset 0 0 0 2px #5a615e; }
+    .phone::before { content: ""; position: absolute; left: 50%; top: 9px; width: 72px; height: 20px; border-radius: 20px; background: #171918; transform: translateX(-50%); }
+    .camera { position: absolute; left: 17px; top: 18px; width: 59px; height: 59px; border-radius: 18px; background: #232725; box-shadow: 30px 0 #232725, 15px 30px #232725; }
+    .camera::after { content: ""; position: absolute; left: 18px; top: 19px; width: 21px; height: 21px; border: 4px solid #64706a; border-radius: 50%; background: #131615; }
+    .art-label { position: absolute; left: 28px; bottom: 27px; z-index: 2; font-size: 13px; font-weight: 700; }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 31px; }
+    h2 { margin-bottom: 0; font: 700 clamp(31px, 4vw, 51px)/1.05 "Noto Serif TC", serif; letter-spacing: -.04em; }
+    .section-note { max-width: 350px; margin-bottom: 5px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .toolbar { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 25px; }
+    .filter { cursor: pointer; border: 1px solid var(--line); border-radius: 99px; padding: 9px 15px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; }
+    .filter.active, .filter:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .product { display: flex; flex-direction: column; min-height: 420px; padding: 22px; border: 1px solid var(--line); background: var(--cream); transition: transform .2s, box-shadow .2s; }
+    .product:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .product.hidden { display: none; }
+    .product-visual { position: relative; height: 155px; margin: -22px -22px 20px; display: grid; place-items: center; overflow: hidden; background: #e7e9e2; }
+    .product-visual::before { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: var(--accent, var(--blue)); opacity: .8; }
+    .mini-phone { position: relative; z-index: 1; width: 66px; height: 122px; border: 4px solid #222623; border-radius: 14px; background: linear-gradient(145deg, #f2f1e6, var(--accent, var(--blue))); box-shadow: 12px 14px 0 rgba(27,29,28,.15); }
+    .mini-phone::before { content: ""; position: absolute; top: 6px; left: 50%; width: 25px; height: 7px; border-radius: 9px; background: #222623; transform: translateX(-50%); }
+    .mini-laptop { position: relative; z-index: 1; width: 155px; height: 91px; border: 5px solid #222623; border-radius: 8px 8px 3px 3px; background: linear-gradient(145deg, #dce4e1, var(--accent, var(--blue))); box-shadow: 0 14px 0 -4px #222623; }
+    .tag { align-self: flex-start; margin-bottom: 12px; color: var(--coral); font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .product h3 { margin-bottom: 7px; font: 700 23px/1.15 "Noto Serif TC", serif; }
+    .product p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .product-options { display: grid; gap: 9px; margin-top: auto; padding-top: 14px; }
+    .product-options label { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .product-options select { width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; }
+    .price { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 700; }
+    .price small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .add-to-cart { width: 100%; margin-top: 16px; border: 1px solid var(--ink); border-radius: 99px; padding: 10px 14px; background: var(--ink); color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
+    .add-to-cart:hover { transform: translateY(-2px); background: var(--coral); border-color: var(--coral); }
+    .cart-trigger { position: relative; border: 1px solid var(--ink); border-radius: 99px; padding: 10px 15px; background: var(--ink); color: #fff; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700; }
+    .cart-count { display: inline-grid; min-width: 20px; height: 20px; margin-left: 5px; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 11px; }
+    .cart-panel { position: fixed; inset: 0 0 0 auto; z-index: 80; display: flex; flex-direction: column; width: min(410px, 100%); padding: 28px; background: var(--cream); box-shadow: -18px 0 50px rgba(27, 29, 28, .16); transform: translateX(105%); transition: transform .25s ease; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { font-size: 28px; }
+    .cart-close { border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 25px; line-height: 1; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 18px 0; }
+    .cart-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-item strong { display: block; font: 700 16px/1.3 "Noto Serif TC", serif; }
+    .cart-item small { color: var(--muted); }
+    .cart-item-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .quantity-button { width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); cursor: pointer; }
+    .remove-item { grid-column: 2; border: 0; background: transparent; color: var(--coral); cursor: pointer; font: inherit; font-size: 12px; }
+    .cart-empty { color: var(--muted); font-size: 14px; }
+    .cart-foot { border-top: 1px solid var(--line); padding-top: 18px; }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 14px; font-weight: 700; }
+    .checkout-button { width: 100%; border: 0; border-radius: 99px; padding: 13px; background: var(--coral); color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+    .cart-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(27, 29, 28, .35); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .cart-backdrop.show { opacity: 1; pointer-events: auto; }
+    .compare { overflow-x: auto; border: 1px solid var(--line); background: var(--cream); }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; }
+    th, td { padding: 17px 19px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
+    th { background: #e9ece5; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { width: 20%; color: var(--muted); font-weight: 700; }
+    .best { color: #337b3b; font-weight: 700; }
+    .foot { display: flex; justify-content: space-between; gap: 20px; padding: 27px 0 40px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 54px; } .hero-art { min-height: 330px; } .products { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .wrap { width: min(100% - 28px, 1180px); } nav { display: none; } h1 { font-size: 52px; } .section-head { display: block; } .section-note { margin-top: 16px; } .products { grid-template-columns: 1fr; } .product { min-height: 390px; } .foot { display: block; } .foot p { margin-bottom: 6px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">apple<span>/</span>atlas</a>
+      <nav aria-label="頁面導覽"><a href="#iphone">iPhone</a><a href="#macbook">MacBook Pro</a><a href="#compare">規格比較</a><button class="cart-trigger" type="button" aria-label="開啟購物車">購物車 <span class="cart-count">0</span></button></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">PRODUCT ATLAS · 2026</div>
+        <h1>把每一種<br><em>工作與生活</em><br>裝進 Apple。</h1>
+        <p class="hero-copy">iPhone 17、iPhone 18 與 MacBook Pro 全系列快速導覽。從隨身創作到專業工作流，挑一台真正貼合你日常節奏的裝置。</p>
+        <div class="hero-links"><a class="button primary" href="#iphone">探索 iPhone <span>↓</span></a><a class="button" href="#macbook">看 MacBook Pro <span>↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-label="iPhone 17 產品示意圖"><div class="phone"><div class="camera"></div></div><div class="art-label">iPhone 17 / A19 Pro</div></div>
+    </div>
+
+    <section id="iphone">
+      <div class="wrap">
+        <div class="section-head"><h2>iPhone 17 / 18</h2><p class="section-note">新一代影像、顯示器與 Apple Intelligence，為不同預算與創作需求準備的選擇。</p></div>
+        <div class="toolbar" role="group" aria-label="篩選 iPhone 系列"><button class="filter active" data-filter="all">全部顯示</button><button class="filter" data-filter="iphone17">iPhone 17</button><button class="filter" data-filter="iphone18">iPhone 18</button><button class="filter" data-filter="pro">Pro 系列</button></div>
+        <div class="products">
+          <article class="product" data-series="iphone17" style="--accent:#a7dbe1"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">17 · EVERYDAY</div><h3>iPhone 17</h3><p>6.3 吋 ProMotion 顯示器、雙 48MP 相機，日常拍攝與影音娛樂都從容。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone17 pro" style="--accent:#b9a9df"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">17 · CREATOR</div><h3>iPhone 17 Pro</h3><p>A19 Pro 晶片與 ProRes RAW 影片，三鏡頭系統滿足專業創作及行動剪輯。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone17 pro" style="--accent:#e2b29e"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">17 · MAXIMUM</div><h3>iPhone 17 Pro Max</h3><p>系列最大顯示器與最長電池續航，搭配 5 倍望遠，適合重度影像使用者。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone17" style="--accent:#f0c878"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">17 · LIGHT</div><h3>iPhone 17 Air</h3><p>極致輕薄設計、6.6 吋高亮度顯示器，將旗艦體驗收進最輕盈的機身。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone18" style="--accent:#b9ded0"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">18 · NEW</div><h3>iPhone 18</h3><p>新一代節能顯示器與 A20 晶片，將 AI 助理、翻譯與影像處理帶入日常。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone18 pro" style="--accent:#d2bde4"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">18 · CREATOR</div><h3>iPhone 18 Pro</h3><p>升級可變光圈主相機、A20 Pro 與更快的端上 AI，為影像工作流而生。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone18 pro" style="--accent:#f0b6ad"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">18 · MAXIMUM</div><h3>iPhone 18 Pro Max</h3><p>最大的電池容量、頂級攝影系統與空間影像能力，適合內容專業者。</p><div class="price"></div></article>
+          <article class="product" data-series="iphone18" style="--accent:#f1d18e"><div class="product-visual"><div class="mini-phone"></div></div><div class="tag">18 · FOLDABLE</div><h3>iPhone 18 Fold</h3><p>展開即是大螢幕工作區，支援多工、接力與 Apple Pencil，適合移動辦公。</p><div class="price"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="macbook">
+      <div class="wrap">
+        <div class="section-head"><h2>MacBook Pro</h2><p class="section-note">Liquid Retina XDR、專業連接埠與 Apple silicon，讓複雜任務保持安靜而快速。</p></div>
+        <div class="products">
+          <article class="product" style="--accent:#b8c8d5"><div class="product-visual"><div class="mini-laptop"></div></div><div class="tag">14-INCH · PRO</div><h3>MacBook Pro 14</h3><p>M5 晶片、14.2 吋 XDR 顯示器與長效電池，剪輯、設計與開發的均衡首選。</p><div class="price"></div></article>
+          <article class="product" style="--accent:#b8b4d9"><div class="product-visual"><div class="mini-laptop"></div></div><div class="tag">14-INCH · PRO MAX</div><h3>MacBook Pro 14</h3><p>搭載 M5 Pro，更多核心與記憶體頻寬，適合大型專案、編譯與多軌影片。</p><div class="price"></div></article>
+          <article class="product" style="--accent:#d4b5a9"><div class="product-visual"><div class="mini-laptop"></div></div><div class="tag">16-INCH · PRO MAX</div><h3>MacBook Pro 16</h3><p>16.2 吋工作空間與 M5 Pro，讓長時間創作、資料分析和程式開發更舒適。</p><div class="price"></div></article>
+          <article class="product" style="--accent:#c6c9a4"><div class="product-visual"><div class="mini-laptop"></div></div><div class="tag">16-INCH · MAX</div><h3>MacBook Pro 16</h3><p>M5 Max 最高規格，適合 3D 渲染、AI 模型、電影級後期與高負載工作。</p><div class="price"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="wrap">
+        <div class="section-head"><h2>怎麼選？</h2><p class="section-note">用一張表快速抓住各系列的核心差異，實際規格與供貨請以 Apple 官方公告為準。</p></div>
+        <div class="compare"><table><thead><tr><th>產品</th><th>核心晶片</th><th>顯示器</th><th>適合誰</th><th>起售價</th></tr></thead><tbody><tr><td>iPhone 17</td><td>A19</td><td>6.3 吋 ProMotion</td><td>日常、拍照、影音</td><td class="best">NT$ 29,900</td></tr><tr><td>iPhone 17 Pro Max</td><td>A19 Pro</td><td>6.9 吋 ProMotion</td><td>專業攝影、長續航</td><td>NT$ 44,900</td></tr><tr><td>iPhone 18 Pro</td><td>A20 Pro</td><td>6.3 吋新一代 XDR</td><td>AI、影像創作</td><td>NT$ 42,900 起※</td></tr><tr><td>MacBook Pro 14</td><td>M5 / M5 Pro</td><td>14.2 吋 Liquid Retina XDR</td><td>開發、設計、剪輯</td><td>NT$ 59,900 起</td></tr><tr><td>MacBook Pro 16</td><td>M5 Pro / M5 Max</td><td>16.2 吋 Liquid Retina XDR</td><td>重度專業工作流</td><td>NT$ 99,900 起</td></tr></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <div class="cart-backdrop" aria-hidden="true"></div>
+  <aside class="cart-panel" aria-label="購物車" aria-hidden="true">
+    <div class="cart-head"><h2>購物車</h2><button class="cart-close" type="button" aria-label="關閉購物車">×</button></div>
+    <div class="cart-items"></div>
+    <div class="cart-foot"><div class="cart-total"><span>小計</span><span class="cart-total-value">NT$ 0</span></div><button class="checkout-button" type="button">前往結帳</button></div>
+  </aside>
+  <footer class="wrap foot"><p>價格單位：新台幣。※ iPhone 18 系列為上市前預估資料，非 Apple 官方定價。</p><p>最後整理：2026.08 · apple/atlas</p></footer>
+  <script>
+    const filters = document.querySelectorAll('.filter');
+    const products = document.querySelectorAll('#iphone .product');
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        filters.forEach((item) => item.classList.remove('active'));
+        filter.classList.add('active');
+        const selected = filter.dataset.filter;
+        products.forEach((product) => {
+          const matches = selected === 'all' || product.dataset.series.includes(selected);
+          product.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+
+    const cart = [];
+    const cartTrigger = document.querySelector('.cart-trigger');
+    const cartCount = document.querySelector('.cart-count');
+    const cartPanel = document.querySelector('.cart-panel');
+    const cartBackdrop = document.querySelector('.cart-backdrop');
+    const cartItems = document.querySelector('.cart-items');
+    const cartTotal = document.querySelector('.cart-total-value');
+
+    const productConfigs = [
+      [{ spec: 'A19 · 6.3 吋 ProMotion', memory: '256GB', price: 29900 }, { spec: 'A19 · 6.3 吋 ProMotion', memory: '512GB', price: 34900 }],
+      [{ spec: 'A19 Pro · ProRes RAW', memory: '256GB', price: 39900 }, { spec: 'A19 Pro · ProRes RAW', memory: '512GB', price: 44900 }, { spec: 'A19 Pro · ProRes RAW', memory: '1TB', price: 49900 }],
+      [{ spec: 'A19 Pro · 5 倍望遠', memory: '256GB', price: 44900 }, { spec: 'A19 Pro · 5 倍望遠', memory: '512GB', price: 49900 }, { spec: 'A19 Pro · 5 倍望遠', memory: '1TB', price: 54900 }, { spec: 'A19 Pro · 5 倍望遠', memory: '2TB', price: 64900 }],
+      [{ spec: 'A19 · 輕薄機身', memory: '256GB', price: 32900 }, { spec: 'A19 · 輕薄機身', memory: '512GB', price: 37900 }],
+      [{ spec: 'A20 · 節能顯示器', memory: '256GB', price: 30900 }, { spec: 'A20 · 節能顯示器', memory: '512GB', price: 35900 }],
+      [{ spec: 'A20 Pro · 可變光圈', memory: '256GB', price: 42900 }, { spec: 'A20 Pro · 可變光圈', memory: '512GB', price: 47900 }, { spec: 'A20 Pro · 可變光圈', memory: '1TB', price: 52900 }],
+      [{ spec: 'A20 Pro · 空間影像', memory: '256GB', price: 47900 }, { spec: 'A20 Pro · 空間影像', memory: '512GB', price: 52900 }, { spec: 'A20 Pro · 空間影像', memory: '1TB', price: 57900 }, { spec: 'A20 Pro · 空間影像', memory: '2TB', price: 67900 }],
+      [{ spec: 'A20 Pro · 可折疊顯示器', memory: '512GB', price: 59900 }, { spec: 'A20 Pro · 可折疊顯示器', memory: '1TB', price: 69900 }],
+      [{ spec: 'M5 · 14.2 吋 XDR', memory: '16GB RAM · 512GB SSD', price: 59900 }, { spec: 'M5 · 14.2 吋 XDR', memory: '24GB RAM · 1TB SSD', price: 69900 }],
+      [{ spec: 'M5 Pro · 14.2 吋 XDR', memory: '24GB RAM · 1TB SSD', price: 79900 }, { spec: 'M5 Pro · 14.2 吋 XDR', memory: '48GB RAM · 1TB SSD', price: 94900 }],
+      [{ spec: 'M5 Pro · 16.2 吋 XDR', memory: '24GB RAM · 1TB SSD', price: 99900 }, { spec: 'M5 Pro · 16.2 吋 XDR', memory: '48GB RAM · 2TB SSD', price: 114900 }],
+      [{ spec: 'M5 Max · 16.2 吋 XDR', memory: '48GB RAM · 1TB SSD', price: 129900 }, { spec: 'M5 Max · 128GB RAM · 2TB SSD', memory: '128GB RAM · 2TB SSD', price: 159900 }]
+    ];
+
+    document.querySelectorAll('.product').forEach((product, productIndex) => {
+      const configs = productConfigs[productIndex];
+      const options = document.createElement('div');
+      options.className = 'product-options';
+      options.innerHTML = `<label>產品規格<select class="spec-select">${[...new Set(configs.map((config) => config.spec))].map((spec) => `<option>${spec}</option>`).join('')}</select></label><label>記憶體／儲存容量<select class="memory-select">${configs.map((config) => `<option value="${config.price}">${config.memory}</option>`).join('')}</select></label>`;
+      product.querySelector('.price').before(options);
+      const price = product.querySelector('.price');
+      const memorySelect = options.querySelector('.memory-select');
+      const updatePrice = () => {
+        const selectedConfig = configs.find((config) => config.price === Number(memorySelect.value));
+        price.innerHTML = `NT$ ${selectedConfig.price.toLocaleString('zh-TW')}<small>${selectedConfig.spec} · ${selectedConfig.memory}</small>`;
+      };
+      memorySelect.addEventListener('change', updatePrice);
+      updatePrice();
+
+      const addButton = document.createElement('button');
+      addButton.className = 'add-to-cart';
+      addButton.type = 'button';
+      addButton.textContent = '加入購物車';
+      product.append(addButton);
+      addButton.addEventListener('click', () => {
+        const name = product.querySelector('h3').textContent.trim();
+        const selectedConfig = configs.find((config) => config.price === Number(memorySelect.value));
+        const cartKey = `${name} · ${selectedConfig.spec} · ${selectedConfig.memory}`;
+        const existing = cart.find((item) => item.key === cartKey);
+        if (existing) existing.quantity += 1;
+        else cart.push({ key: cartKey, name, spec: selectedConfig.spec, memory: selectedConfig.memory, price: selectedConfig.price, quantity: 1 });
+        renderCart();
+        openCart();
+      });
+    });
+
+    function renderCart() {
+      const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cartCount.textContent = itemCount;
+      cartTotal.textContent = `NT$ ${total.toLocaleString('zh-TW')}`;
+      cartItems.innerHTML = cart.length ? cart.map((item, index) => `
+        <div class="cart-item">
+          <div><strong>${item.name}</strong><small>${item.spec}<br>${item.memory}<br>NT$ ${item.price.toLocaleString('zh-TW')}</small><div class="cart-item-controls"><button class="quantity-button" data-action="decrease" data-index="${index}" type="button" aria-label="減少數量">−</button><span>${item.quantity}</span><button class="quantity-button" data-action="increase" data-index="${index}" type="button" aria-label="增加數量">＋</button></div></div>
+          <button class="remove-item" data-action="remove" data-index="${index}" type="button">移除</button>
+        </div>`).join('') : '<p class="cart-empty">購物車目前是空的，挑一件喜歡的產品吧。</p>';
+    }
+
+    function openCart() {
+      cartPanel.classList.add('open');
+      cartBackdrop.classList.add('show');
+      cartPanel.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCart() {
+      cartPanel.classList.remove('open');
+      cartBackdrop.classList.remove('show');
+      cartPanel.setAttribute('aria-hidden', 'true');
+    }
+
+    cartTrigger.addEventListener('click', openCart);
+    document.querySelector('.cart-close').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+    cartItems.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const item = cart[Number(button.dataset.index)];
+      if (button.dataset.action === 'increase') item.quantity += 1;
+      if (button.dataset.action === 'decrease') item.quantity -= 1;
+      if (button.dataset.action === 'remove' || item.quantity === 0) cart.splice(Number(button.dataset.index), 1);
+      renderCart();
+    });
+    renderCart();
+  </script>
+</body>
+</html>
